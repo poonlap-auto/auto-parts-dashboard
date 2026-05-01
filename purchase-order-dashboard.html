@@ -323,11 +323,11 @@ tr.gridjs-tr:hover td { background: var(--bg-card2) !important; }
     <div class="hdr-logo">📦</div>
     <div>
       <div class="hdr-title">รายการสั่งสินค้า</div>
-      <div class="hdr-sub">Purchase Order Dashboard v.2</div>
+      <div class="hdr-sub">Purchase Order Dashboard v.3</div>
     </div>
   </div>
   <div class="hdr-right">
-    <div class="hdr-date-chip">อัปเดต <span>30 เม.ย. 2569</span></div>
+    <div class="hdr-date-chip">อัปเดต <span>1 พ.ค. 2569</span></div>
     <div class="hdr-date-chip" id="hdr-date" style="color:var(--gold);border-color:var(--gold-glow)"></div>
   </div>
 </header>
@@ -402,76 +402,89 @@ tr.gridjs-tr:hover td { background: var(--bg-card2) !important; }
     <div class="table-scroll"><div id="gridTable"></div></div>
   </div>
 
-  <div class="footer">ที่มา: Notion – รายการสั่งสินค้า · ดึงข้อมูล 30 เมษายน 2569 · รายการทั้งหมด 63 รายการ</div>
+  <div class="footer">ที่มา: Notion – รายการสั่งสินค้า · ดึงข้อมูล 1 พฤษภาคม 2569 · รายการทั้งหมด 78 รายการ</div>
 </div>
 
 <script>
 const DATA = [
-{"title":"ส.มิตรยาง พค.69","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":5,"monthTh":"พ.ค.","yrShort":69,"sortKey":"2569-05"},
 {"title":"JBS ตค.68","supplier":"JBS","status":"สั่งเสร็จแล้ว","month":10,"monthTh":"ต.ค.","yrShort":68,"sortKey":"2568-10"},
-{"title":"คอมแพ็ค พย.69","supplier":"คอมแพ็ค","status":"กำลังดำเนินการ","month":11,"monthTh":"พ.ย.","yrShort":69,"sortKey":"2569-11"},
-{"title":"KTN มีค.69","supplier":"KTN","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
-{"title":"AJ มค.69","supplier":"AJ","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
-{"title":"ว่องไววิทย์ ธค.68","supplier":"ว่องไววิทย์","status":"สั่งเสร็จแล้ว","month":12,"monthTh":"ธ.ค.","yrShort":68,"sortKey":"2568-12"},
-{"title":"T auto กย.68","supplier":"T Auto","status":"สั่งเสร็จแล้ว","month":9,"monthTh":"ก.ย.","yrShort":68,"sortKey":"2568-09"},
-{"title":"QC มค.69","supplier":"QC","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
-{"title":"CPS สค.68","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":8,"monthTh":"ส.ค.","yrShort":68,"sortKey":"2568-08"},
-{"title":"T auto มค.69","supplier":"T Auto","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
-{"title":"เคฟล่า พย.68","supplier":"เคฟล่า","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
-{"title":"ชัยรุ่งเรือง มค.69","supplier":"ชัยรุ่งเรือง","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
-{"title":"T auto พย.68","supplier":"T Auto","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
-{"title":"ชัยรุ่งเรือง สค.68","supplier":"ชัยรุ่งเรือง","status":"สั่งเสร็จแล้ว","month":8,"monthTh":"ส.ค.","yrShort":68,"sortKey":"2568-08"},
-{"title":"TSH มค.69","supplier":"TSH","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
-{"title":"ชัยรุ่งเรือง มีค.69","supplier":"ชัยรุ่งเรือง","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
-{"title":"KTN เมย.69","supplier":"KTN","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
-{"title":"CPS ธค.68","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":12,"monthTh":"ธ.ค.","yrShort":68,"sortKey":"2568-12"},
-{"title":"AJ มีค.69","supplier":"AJ","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
-{"title":"KTN กพ.69","supplier":"KTN","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
-{"title":"KTN พย.68","supplier":"KTN","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
-{"title":"คอนเนอร์ มีค.69","supplier":"คอนเนอร์","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
-{"title":"ชัยรุ่งเรือง กพ.69","supplier":"ชัยรุ่งเรือง","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
-{"title":"คอนเนอร์ มีค.69 (2)","supplier":"คอนเนอร์","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
 {"title":"JBS มีค.69","supplier":"JBS","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
-{"title":"ส.มิตรยาง พย.68","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
-{"title":"ส.มิตรยาง มีค.69","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
-{"title":"ส.มิตรยาง กพ.69","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
-{"title":"ส.มิตรยาง มค.69","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
-{"title":"ส.มิตรยาง สค.68","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":8,"monthTh":"ส.ค.","yrShort":68,"sortKey":"2568-08"},
-{"title":"ส.มิตรยาง ตค.68","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":10,"monthTh":"ต.ค.","yrShort":68,"sortKey":"2568-10"},
-{"title":"ส.มิตรยาง กย.68","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":9,"monthTh":"ก.ย.","yrShort":68,"sortKey":"2568-09"},
-{"title":"AJ เมย.69","supplier":"AJ","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
-{"title":"QC กพ.69","supplier":"QC","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
-{"title":"TSH พย.69","supplier":"TSH","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":69,"sortKey":"2569-11"},
-{"title":"คอมแพ็ค พย.68","supplier":"คอมแพ็ค","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
-{"title":"คอมแพ็ค กย.68","supplier":"คอมแพ็ค","status":"สั่งเสร็จแล้ว","month":9,"monthTh":"ก.ย.","yrShort":68,"sortKey":"2568-09"},
-{"title":"คอมแพ็ค เมย.69","supplier":"คอมแพ็ค","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
-{"title":"AJ กพ.69","supplier":"AJ","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
-{"title":"คอมแพ็ค กพ.69","supplier":"คอมแพ็ค","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
-{"title":"ศุภเกียรติ พย.68","supplier":"ศุภเกียรติ","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
 {"title":"JBS มค.69","supplier":"JBS","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
 {"title":"JBS กพ.69","supplier":"JBS","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
-{"title":"CPS มีค.69","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
-{"title":"CPS มค.69","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
-{"title":"CPS เมย.69","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
+{"title":"AJ มค.69","supplier":"AJ","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"AJ กพ.69","supplier":"AJ","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
+{"title":"AJ มีค.69","supplier":"AJ","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
+{"title":"AJ เมย.69","supplier":"AJ","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
+{"title":"AJ สค.68","supplier":"AJ","status":"สั่งเสร็จแล้ว","month":8,"monthTh":"ส.ค.","yrShort":68,"sortKey":"2568-08"},
+{"title":"AJ พย.68","supplier":"AJ","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"AJ ตค.68","supplier":"AJ","status":"สั่งเสร็จแล้ว","month":10,"monthTh":"ต.ค.","yrShort":68,"sortKey":"2568-10"},
+{"title":"AJ ธค.68","supplier":"AJ","status":"สั่งเสร็จแล้ว","month":12,"monthTh":"ธ.ค.","yrShort":68,"sortKey":"2568-12"},
+{"title":"CPS สค.68","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":8,"monthTh":"ส.ค.","yrShort":68,"sortKey":"2568-08"},
 {"title":"CPS พย.68","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"CPS ธค.68","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":12,"monthTh":"ธ.ค.","yrShort":68,"sortKey":"2568-12"},
+{"title":"CPS มค.69","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
 {"title":"CPS กพ.69","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
-{"title":"ว่องไววิทย์ มค.69","supplier":"ว่องไววิทย์","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"CPS มีค.69","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
+{"title":"CPS เมย.69","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
+{"title":"T auto กย.68","supplier":"T Auto","status":"สั่งเสร็จแล้ว","month":9,"monthTh":"ก.ย.","yrShort":68,"sortKey":"2568-09"},
+{"title":"T auto พย.68","supplier":"T Auto","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"T auto มค.69","supplier":"T Auto","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"QC มค.69","supplier":"QC","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"QC กพ.69","supplier":"QC","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
+{"title":"QC พค.69","supplier":"QC","status":"กำลังดำเนินการ","month":5,"monthTh":"พ.ค.","yrShort":69,"sortKey":"2569-05"},
+{"title":"TSH มค.69","supplier":"TSH","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"TSH พย.68","supplier":"TSH","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"ว่องไววิทย์ ธค.68","supplier":"ว่องไววิทย์","status":"สั่งเสร็จแล้ว","month":12,"monthTh":"ธ.ค.","yrShort":68,"sortKey":"2568-12"},
 {"title":"ว่องไววิทย์ พย.68","supplier":"ว่องไววิทย์","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
-{"title":"คอมแพ็ค ตค.68","supplier":"คอมแพ็ค","status":"สั่งเสร็จแล้ว","month":10,"monthTh":"ต.ค.","yrShort":68,"sortKey":"2568-10"},
-{"title":"สามมิตร พค.69","supplier":"สามมิตร","status":"กำลังดำเนินการ","month":5,"monthTh":"พ.ค.","yrShort":69,"sortKey":"2569-05"},
-{"title":"สามมิตร พย.68","supplier":"สามมิตร","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
-{"title":"สามมิตร มีค.69","supplier":"สามมิตร","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
-{"title":"สามมิตร สค.68","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":8,"monthTh":"ส.ค.","yrShort":68,"sortKey":"2568-08"},
-{"title":"สามมิตร กค.68","supplier":"สามมิตร","status":"สั่งเสร็จแล้ว","month":7,"monthTh":"ก.ค.","yrShort":68,"sortKey":"2568-07"},
-{"title":"สามมิตร มค.69","supplier":"สามมิตร","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
-{"title":"ย่งกี่ เมย.69","supplier":"ย่งกี่","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
+{"title":"ว่องไววิทย์ มค.69","supplier":"ว่องไววิทย์","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"ว่องไววิทย์ พค.69","supplier":"ว่องไววิทย์","status":"กำลังดำเนินการ","month":5,"monthTh":"พ.ค.","yrShort":69,"sortKey":"2569-05"},
+{"title":"เคฟล่า พย.68 (1)","supplier":"เคฟล่า","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"เคฟล่า พย.68 (2)","supplier":"เคฟล่า","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"เคฟล่า ธค.68","supplier":"เคฟล่า","status":"สั่งเสร็จแล้ว","month":12,"monthTh":"ธ.ค.","yrShort":68,"sortKey":"2568-12"},
+{"title":"เคฟล่า กพ.69","supplier":"เคฟล่า","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
+{"title":"เคฟล่า มีค.69","supplier":"เคฟล่า","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
+{"title":"เคฟล่า พค.69","supplier":"เคฟล่า","status":"กำลังดำเนินการ","month":5,"monthTh":"พ.ค.","yrShort":69,"sortKey":"2569-05"},
+{"title":"ศุภเกียรติ พย.68","supplier":"ศุภเกียรติ","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
 {"title":"ศุภเกียรติ กพ.69","supplier":"ศุภเกียรติ","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
 {"title":"ศุภเกียรติ พค.69","supplier":"ศุภเกียรติ","status":"กำลังดำเนินการ","month":5,"monthTh":"พ.ค.","yrShort":69,"sortKey":"2569-05"},
-{"title":"ส.มิตรยาง พค.69 (2)","supplier":"ส.มิตรยาง","status":"กำลังดำเนินการ","month":5,"monthTh":"พ.ค.","yrShort":69,"sortKey":"2569-05"},
+{"title":"ย่งกี่ เมย.69","supplier":"ย่งกี่","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
+{"title":"คอนเนอร์ มีค.69","supplier":"คอนเนอร์","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
+{"title":"คอนเนอร์ มีค.69 (2)","supplier":"คอนเนอร์","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
+{"title":"สามมิตร กค.68","supplier":"สามมิตร","status":"สั่งเสร็จแล้ว","month":7,"monthTh":"ก.ค.","yrShort":68,"sortKey":"2568-07"},
+{"title":"สามมิตร สค.68","supplier":"สามมิตร","status":"สั่งเสร็จแล้ว","month":8,"monthTh":"ส.ค.","yrShort":68,"sortKey":"2568-08"},
+{"title":"สามมิตร พย.68","supplier":"สามมิตร","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"สามมิตร มค.69","supplier":"สามมิตร","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"สามมิตร มีค.69","supplier":"สามมิตร","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
+{"title":"สามมิตร พค.69","supplier":"สามมิตร","status":"กำลังดำเนินการ","month":5,"monthTh":"พ.ค.","yrShort":69,"sortKey":"2569-05"},
+{"title":"ชัยรุ่งเรือง สค.68","supplier":"ชัยรุ่งเรือง","status":"สั่งเสร็จแล้ว","month":8,"monthTh":"ส.ค.","yrShort":68,"sortKey":"2568-08"},
+{"title":"ชัยรุ่งเรือง ตค.68","supplier":"ชัยรุ่งเรือง","status":"สั่งเสร็จแล้ว","month":10,"monthTh":"ต.ค.","yrShort":68,"sortKey":"2568-10"},
+{"title":"ชัยรุ่งเรือง พย.68","supplier":"ชัยรุ่งเรือง","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"ชัยรุ่งเรือง มค.69","supplier":"ชัยรุ่งเรือง","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"ชัยรุ่งเรือง กพ.69","supplier":"ชัยรุ่งเรือง","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
+{"title":"ชัยรุ่งเรือง มีค.69","supplier":"ชัยรุ่งเรือง","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
+{"title":"ชัยรุ่งเรือง เมย.69","supplier":"ชัยรุ่งเรือง","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
+{"title":"คอมแพ็ค ตค.68","supplier":"คอมแพ็ค","status":"สั่งเสร็จแล้ว","month":10,"monthTh":"ต.ค.","yrShort":68,"sortKey":"2568-10"},
+{"title":"คอมแพ็ค พย.68","supplier":"คอมแพ็ค","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"คอมแพ็ค กพ.69","supplier":"คอมแพ็ค","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
+{"title":"คอมแพ็ค กย.68","supplier":"คอมแพ็ค","status":"สั่งเสร็จแล้ว","month":9,"monthTh":"ก.ย.","yrShort":68,"sortKey":"2568-09"},
+{"title":"คอมแพ็ค เมย.69","supplier":"คอมแพ็ค","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
+{"title":"คอมแพ็ค พค.69","supplier":"คอมแพ็ค","status":"กำลังดำเนินการ","month":5,"monthTh":"พ.ค.","yrShort":69,"sortKey":"2569-05"},
+{"title":"KTN พย.68","supplier":"KTN","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"KTN มค.69","supplier":"KTN","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"KTN กพ.69","supplier":"KTN","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
+{"title":"KTN มีค.69","supplier":"KTN","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
+{"title":"KTN เมย.69","supplier":"KTN","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
+{"title":"KTN พค.69","supplier":"KTN","status":"กำลังดำเนินการ","month":5,"monthTh":"พ.ค.","yrShort":69,"sortKey":"2569-05"},
+{"title":"ส.มิตรยาง สค.68","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":8,"monthTh":"ส.ค.","yrShort":68,"sortKey":"2568-08"},
+{"title":"ส.มิตรยาง กย.68","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":9,"monthTh":"ก.ย.","yrShort":68,"sortKey":"2568-09"},
+{"title":"ส.มิตรยาง ตค.68","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":10,"monthTh":"ต.ค.","yrShort":68,"sortKey":"2568-10"},
+{"title":"ส.มิตรยาง พย.68","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
 {"title":"ส.มิตรยาง ธค.68","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":12,"monthTh":"ธ.ค.","yrShort":68,"sortKey":"2568-12"},
+{"title":"ส.มิตรยาง มค.69","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"ส.มิตรยาง กพ.69","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
+{"title":"ส.มิตรยาง มีค.69","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
 {"title":"ส.มิตรยาง เมย.69","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
-{"title":"คอมแพ็ค พย.69","supplier":"คอมแพ็ค","status":"กำลังดำเนินการ","month":11,"monthTh":"พ.ย.","yrShort":69,"sortKey":"2569-11"},
-{"title":"TSH พค.69","supplier":"TSH","status":"กำลังดำเนินการ","month":5,"monthTh":"พ.ค.","yrShort":69,"sortKey":"2569-05"}
+{"title":"ส.มิตรยาง พค.69","supplier":"ส.มิตรยาง","status":"กำลังดำเนินการ","month":5,"monthTh":"พ.ค.","yrShort":69,"sortKey":"2569-05"}
 ];
 
 /* ─── STATE ─── */
@@ -569,7 +582,11 @@ function renderCharts(d){
 }
 
 function renderTable(d){
-  const rows=d.slice().sort((a,b)=>a.sortKey>b.sortKey?-1:1)
+  const rows=d.slice().sort((a,b)=>{
+    if(a.status<b.status)return -1;
+    if(a.status>b.status)return 1;
+    return a.sortKey>b.sortKey?-1:1;
+  })
     .map(o=>[o.title, o.supplier, o.monthTh+' 25'+o.yrShort, o.status]);
   if(gridInst){
     const isMob = window.innerWidth < 640;
