@@ -40,7 +40,6 @@ body {
   font-family: 'Bai Jamjuree', 'Segoe UI', sans-serif;
   background: var(--bg-base);
   color: var(--text-main);
-  min-height: 100vh;
   font-size: 14px;
 }
 
@@ -204,7 +203,7 @@ header {
 .filter-bar button.reset:hover { background: rgba(255,255,255,0.05); color: var(--text-main); }
 
 /* ─── BADGES ─── */
-.badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 600; }
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
 .badge-done   { background: var(--green-dim); color: var(--green); border: 1px solid rgba(107,230,168,0.25); }
 .badge-wip    { background: var(--orange-dim); color: var(--orange); border: 1px solid rgba(245,158,107,0.25); }
 .badge-new    { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(96,165,250,0.2); }
@@ -280,16 +279,40 @@ tr.gridjs-tr:hover td { background: var(--bg-card2) !important; }
   border-top: 1px solid var(--border);
 }
 
+/* ─── TABLE SCROLL WRAPPER ─── */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
 /* ─── RESPONSIVE ─── */
 @media(max-width:900px){
   .kpi-grid { grid-template-columns: repeat(2,1fr); }
   .charts-row { grid-template-columns: 1fr; }
-  header { padding: 0 16px; }
-  .container { padding: 20px 14px; }
+  header { padding: 0 16px; height: auto; min-height: 56px; flex-wrap: wrap; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+  .hdr-right { flex-wrap: wrap; gap: 6px; }
+  .hdr-date-chip { font-size: 0.7rem; padding: 4px 10px; }
+  .container { padding: 16px 12px; }
+  .chart-card { padding: 16px; }
+  .table-card { padding: 16px 12px; }
 }
-@media(max-width:480px){
-  .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .kpi-value { font-size: 1.8rem; }
+@media(max-width:600px){
+  .hdr-logo { width: 30px; height: 30px; font-size: 15px; }
+  .hdr-title { font-size: 0.9rem; }
+  .hdr-sub { display: none; }
+  .kpi { padding: 14px 14px; }
+  .kpi-icon { width: 32px; height: 32px; font-size: 15px; margin-bottom: 10px; }
+  .kpi-value { font-size: 1.9rem; }
+  .kpi-label { font-size: 0.67rem; }
+  .kpi-sub { font-size: 0.67rem; }
+  .donut-wrap { height: 190px; }
+  .bar-wrap { height: 200px; }
+  .monthly-wrap { height: 220px; }
+  .section-label { font-size: 0.62rem; }
+  /* table horizontal scroll on mobile */
+  #gridTable { font-size: 0.75rem; }
+}
+@media(max-width:400px){
+  .kpi-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kpi-value { font-size: 1.6rem; }
+  header { padding: 8px 12px; }
 }
 </style>
 </head>
@@ -376,7 +399,7 @@ tr.gridjs-tr:hover td { background: var(--bg-card2) !important; }
       <button onclick="setStatus('กำลังดำเนินการ')">🔄 กำลังดำเนินการ</button>
       <button class="reset" onclick="resetFilters()">↺ รีเซ็ต</button>
     </div>
-    <div id="gridTable"></div>
+    <div class="table-scroll"><div id="gridTable"></div></div>
   </div>
 
   <div class="footer">ที่มา: Notion – รายการสั่งสินค้า · ดึงข้อมูล 30 เมษายน 2569 · รายการทั้งหมด 63 รายการ</div>
@@ -549,16 +572,25 @@ function renderTable(d){
   const rows=d.slice().sort((a,b)=>a.sortKey>b.sortKey?-1:1)
     .map(o=>[o.title, o.supplier, o.monthTh+' 25'+o.yrShort, o.status]);
   if(gridInst){
-    gridInst.updateConfig({data:rows}).forceRender();
+    const isMob = window.innerWidth < 640;
+    const upd = isMob ? rows.map(r=>[r[0],r[1],r[3]]) : rows;
+    gridInst.updateConfig({data:upd}).forceRender();
   } else {
+    const isMobile = window.innerWidth < 640;
+    const mobileRows = rows.map(r=>[r[0], r[1], r[3]]);
     gridInst=new gridjs.Grid({
-      columns:[
-        {name:'ชื่อรายการ',width:'38%'},
-        {name:'Supplier',width:'22%'},
-        {name:'เดือน',width:'15%'},
-        {name:'สถานะ',width:'25%',formatter:cell=>gridjs.html(badgeHtml(cell))}
+      columns: isMobile ? [
+        {name:'ชื่อรายการ', width:'120px'},
+        {name:'Supplier',   width:'85px'},
+        {name:'สถานะ',      width:'160px', formatter:cell=>gridjs.html(badgeHtml(cell))}
+      ] : [
+        {name:'ชื่อรายการ', width:'38%'},
+        {name:'Supplier',   width:'22%'},
+        {name:'เดือน',      width:'15%'},
+        {name:'สถานะ',      width:'25%',  formatter:cell=>gridjs.html(badgeHtml(cell))}
       ],
-      data:rows, search:true, sort:true,
+      data: isMobile ? mobileRows : rows,
+      search:true, sort:true,
       pagination:{limit:15},
       language:{
         search:{placeholder:'🔍 ค้นหา...'},
