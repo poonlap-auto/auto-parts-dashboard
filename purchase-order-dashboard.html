@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>รายการสั่งสินค้า – Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gridjs@5.0.2/dist/gridjs.umd.js" integrity="sha384-/XXDzxe4FsGiAe50i/u9pY/Vy/uX654MHB1xoc1BJNnH1WXHhqHga9g3q5tF4gj7" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridjs@5.0.2/dist/theme/mermaid.min.css" integrity="sha384-jZvDSsmGB9oGGT/4l9bHXGoAv1OxvG/cFmSo0dZaSqmBgvQTKDBFAMftlXTmMbNW" crossorigin="anonymous">
+<style>
+:root {
+  --bg-base:    #050816;
+  --bg-card:    #0a0e1f;
+  --bg-card2:   #0d1324;
+  --bg-card3:   #131a33;
+  --bg-hover:   #1a2444;
+  --text-main:  #f5f2e8;
+  --text-muted: #9ca3b8;
+  --text-dim:   #5a6380;
+  --gold:       #d4a843;
+  --gold-dim:   rgba(212,168,67,0.12);
+  --gold-glow:  rgba(212,168,67,0.25);
+  --green:      #6be6a8;
+  --green-dim:  rgba(107,230,168,0.12);
+  --orange:     #f59e6b;
+  --orange-dim: rgba(245,158,107,0.12);
+  --blue:       #60a5fa;
+  --blue-dim:   rgba(96,165,250,0.12);
+  --border:     rgba(255,255,255,0.07);
+  --radius:     14px;
+  --radius-sm:  8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Bai Jamjuree', 'Segoe UI', sans-serif;
+  background: var(--bg-base);
+  color: var(--text-main);
+  min-height: 100vh;
+  font-size: 14px;
+}
+
+/* ─── HEADER ─── */
+header {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+.hdr-left { display: flex; align-items: center; gap: 12px; }
+.hdr-logo {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--gold) 0%, #f0c55a 100%);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 0 16px var(--gold-glow);
+}
+.hdr-title { font-size: 1rem; font-weight: 700; color: var(--text-main); letter-spacing: 0.3px; }
+.hdr-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 1px; }
+.hdr-right { display: flex; align-items: center; gap: 16px; }
+.hdr-date-chip {
+  background: var(--bg-card3);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 5px 14px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+.hdr-date-chip span { color: var(--gold); font-weight: 600; }
+
+/* ─── CONTAINER ─── */
+.container { max-width: 1280px; margin: 0 auto; padding: 28px 24px; }
+
+/* ─── SECTION LABEL ─── */
+.section-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold-glow), transparent);
+}
+
+/* ─── KPI GRID ─── */
+.kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 28px; }
+.kpi {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s, border-color .2s;
+}
+.kpi:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.14); }
+.kpi::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.kpi.blue::before  { background: linear-gradient(90deg, var(--blue), transparent); }
+.kpi.green::before { background: linear-gradient(90deg, var(--green), transparent); }
+.kpi.orange::before{ background: linear-gradient(90deg, var(--orange), transparent); }
+.kpi.gold::before  { background: linear-gradient(90deg, var(--gold), transparent); }
+
+.kpi-icon {
+  width: 38px; height: 38px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+.kpi.blue  .kpi-icon { background: var(--blue-dim); }
+.kpi.green .kpi-icon { background: var(--green-dim); }
+.kpi.orange .kpi-icon{ background: var(--orange-dim); }
+.kpi.gold  .kpi-icon { background: var(--gold-dim); }
+
+.kpi-label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 6px; }
+.kpi-value { font-size: 2.4rem; font-weight: 700; line-height: 1; margin-bottom: 6px; }
+.kpi.blue  .kpi-value { color: var(--blue); }
+.kpi.green .kpi-value { color: var(--green); }
+.kpi.orange .kpi-value{ color: var(--orange); }
+.kpi.gold  .kpi-value { color: var(--gold); }
+.kpi-sub { font-size: 0.72rem; color: var(--text-dim); }
+
+/* ─── CHARTS LAYOUT ─── */
+.charts-row { display: grid; grid-template-columns: 300px 1fr; gap: 16px; margin-bottom: 16px; }
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.chart-card h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; }
+.chart-full { margin-bottom: 16px; }
+.donut-wrap  { height: 220px; position: relative; }
+.bar-wrap    { height: 230px; position: relative; }
+.monthly-wrap{ height: 250px; position: relative; }
+
+/* ─── TABLE CARD ─── */
+.table-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 24px;
+}
+.table-card h3 { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; }
+
+/* ─── FILTER BAR ─── */
+.filter-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+.filter-bar select {
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-card2);
+  color: var(--text-main);
+  font-family: 'Bai Jamjuree', sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  outline: none;
+  transition: border-color .15s;
+}
+.filter-bar select:focus { border-color: var(--gold); }
+.filter-bar select option { background: var(--bg-card2); }
+.filter-bar button {
+  padding: 7px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-card2);
+  color: var(--text-muted);
+  font-family: 'Bai Jamjuree', sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.filter-bar button:hover { background: var(--bg-hover); color: var(--text-main); border-color: rgba(255,255,255,0.14); }
+.filter-bar button.active { background: var(--gold-dim); color: var(--gold); border-color: var(--gold); }
+.filter-bar button.reset { margin-left: auto; }
+.filter-bar button.reset:hover { background: rgba(255,255,255,0.05); color: var(--text-main); }
+
+/* ─── BADGES ─── */
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 600; }
+.badge-done   { background: var(--green-dim); color: var(--green); border: 1px solid rgba(107,230,168,0.25); }
+.badge-wip    { background: var(--orange-dim); color: var(--orange); border: 1px solid rgba(245,158,107,0.25); }
+.badge-new    { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(96,165,250,0.2); }
+
+/* ─── GRID.JS OVERRIDES (dark) ─── */
+.gridjs-wrapper {
+  border-radius: var(--radius-sm) !important;
+  border: 1px solid var(--border) !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+.gridjs-container { background: transparent !important; }
+.gridjs-head { background: var(--bg-card2) !important; }
+.gridjs-search-input {
+  background: var(--bg-card2) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-main) !important;
+  border-radius: var(--radius-sm) !important;
+  font-family: 'Bai Jamjuree', sans-serif !important;
+  font-size: 0.8rem !important;
+  padding: 7px 12px !important;
+}
+.gridjs-search-input:focus { border-color: var(--gold) !important; outline: none !important; }
+.gridjs-table { border: none !important; }
+th.gridjs-th {
+  background: var(--bg-card2) !important;
+  color: var(--text-muted) !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-right: none !important;
+  font-family: 'Bai Jamjuree', sans-serif !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+  padding: 12px 14px !important;
+}
+td.gridjs-td {
+  background: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-right: none !important;
+  font-family: 'Bai Jamjuree', sans-serif !important;
+  font-size: 0.82rem !important;
+  padding: 11px 14px !important;
+}
+tr.gridjs-tr:hover td { background: var(--bg-card2) !important; }
+.gridjs-footer { background: var(--bg-card2) !important; border-top: 1px solid var(--border) !important; }
+.gridjs-pagination { color: var(--text-muted) !important; font-family: 'Bai Jamjuree', sans-serif !important; font-size: 0.78rem !important; }
+.gridjs-pagination .gridjs-pages button {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-muted) !important;
+  font-family: 'Bai Jamjuree', sans-serif !important;
+  border-radius: 6px !important;
+  margin: 0 2px !important;
+}
+.gridjs-pagination .gridjs-pages button.gridjs-currentPage,
+.gridjs-pagination .gridjs-pages button:hover {
+  background: var(--gold-dim) !important;
+  color: var(--gold) !important;
+  border-color: var(--gold) !important;
+}
+.gridjs-pagination .gridjs-pages button[disabled] { opacity: .3 !important; }
+.gridjs-sort { filter: invert(1) opacity(0.4); }
+.gridjs-sort-neutral::after, .gridjs-sort-asc::after, .gridjs-sort-desc::after { filter: invert(1) opacity(.4); }
+
+/* ─── FOOTER ─── */
+.footer {
+  text-align: right;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .kpi-grid { grid-template-columns: repeat(2,1fr); }
+  .charts-row { grid-template-columns: 1fr; }
+  header { padding: 0 16px; }
+  .container { padding: 20px 14px; }
+}
+@media(max-width:480px){
+  .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi-value { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-left">
+    <div class="hdr-logo">📦</div>
+    <div>
+      <div class="hdr-title">รายการสั่งสินค้า</div>
+      <div class="hdr-sub">Purchase Order Dashboard</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div class="hdr-date-chip">อัปเดต <span>30 เม.ย. 2569</span></div>
+    <div class="hdr-date-chip" id="hdr-date" style="color:var(--gold);border-color:var(--gold-glow)"></div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="section-label">ภาพรวม</div>
+
+  <div class="kpi-grid">
+    <div class="kpi blue">
+      <div class="kpi-icon">📋</div>
+      <div class="kpi-label">รายการทั้งหมด</div>
+      <div class="kpi-value" id="kpi-total">—</div>
+      <div class="kpi-sub">ทุก Supplier</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-icon">✅</div>
+      <div class="kpi-label">สั่งเสร็จแล้ว</div>
+      <div class="kpi-value" id="kpi-done">—</div>
+      <div class="kpi-sub" id="kpi-pct">—</div>
+    </div>
+    <div class="kpi orange">
+      <div class="kpi-icon">🔄</div>
+      <div class="kpi-label">กำลังดำเนินการ</div>
+      <div class="kpi-value" id="kpi-wip">—</div>
+      <div class="kpi-sub">รายการที่ยังเปิดอยู่</div>
+    </div>
+    <div class="kpi gold">
+      <div class="kpi-icon">🏢</div>
+      <div class="kpi-label">Supplier ทั้งหมด</div>
+      <div class="kpi-value" id="kpi-sup">—</div>
+      <div class="kpi-sub">รายชื่อผู้ขาย</div>
+    </div>
+  </div>
+
+  <div class="section-label">กราฟวิเคราะห์</div>
+
+  <div class="charts-row">
+    <div class="chart-card">
+      <h3>สัดส่วนสถานะ</h3>
+      <div class="donut-wrap"><canvas id="cDonut"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3>จำนวนรายการต่อ Supplier</h3>
+      <div class="bar-wrap"><canvas id="cSupplier"></canvas></div>
+    </div>
+  </div>
+
+  <div class="chart-full">
+    <div class="chart-card">
+      <h3>แนวโน้มการสั่งสินค้ารายเดือน</h3>
+      <div class="monthly-wrap"><canvas id="cMonthly"></canvas></div>
+    </div>
+  </div>
+
+  <div class="section-label">รายการทั้งหมด</div>
+
+  <div class="table-card">
+    <h3>รายการสั่งสินค้า</h3>
+    <div class="filter-bar">
+      <select id="fSup"><option value="">— Supplier ทั้งหมด —</option></select>
+      <select id="fYr">
+        <option value="">— ปีทั้งหมด —</option>
+        <option value="68">ปี 2568</option>
+        <option value="69">ปี 2569</option>
+      </select>
+      <button id="btnAll" class="active" onclick="setStatus('')">ทั้งหมด</button>
+      <button onclick="setStatus('สั่งเสร็จแล้ว')">✅ สั่งเสร็จแล้ว</button>
+      <button onclick="setStatus('กำลังดำเนินการ')">🔄 กำลังดำเนินการ</button>
+      <button class="reset" onclick="resetFilters()">↺ รีเซ็ต</button>
+    </div>
+    <div id="gridTable"></div>
+  </div>
+
+  <div class="footer">ที่มา: Notion – รายการสั่งสินค้า · ดึงข้อมูล 30 เมษายน 2569 · รายการทั้งหมด 63 รายการ</div>
+</div>
+
+<script>
+const DATA = [
+{"title":"ส.มิตรยาง พค.69","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":5,"monthTh":"พ.ค.","yrShort":69,"sortKey":"2569-05"},
+{"title":"JBS ตค.68","supplier":"JBS","status":"สั่งเสร็จแล้ว","month":10,"monthTh":"ต.ค.","yrShort":68,"sortKey":"2568-10"},
+{"title":"คอมแพ็ค พย.69","supplier":"คอมแพ็ค","status":"กำลังดำเนินการ","month":11,"monthTh":"พ.ย.","yrShort":69,"sortKey":"2569-11"},
+{"title":"KTN มีค.69","supplier":"KTN","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
+{"title":"AJ มค.69","supplier":"AJ","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"ว่องไววิทย์ ธค.68","supplier":"ว่องไววิทย์","status":"สั่งเสร็จแล้ว","month":12,"monthTh":"ธ.ค.","yrShort":68,"sortKey":"2568-12"},
+{"title":"T auto กย.68","supplier":"T Auto","status":"สั่งเสร็จแล้ว","month":9,"monthTh":"ก.ย.","yrShort":68,"sortKey":"2568-09"},
+{"title":"QC มค.69","supplier":"QC","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"CPS สค.68","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":8,"monthTh":"ส.ค.","yrShort":68,"sortKey":"2568-08"},
+{"title":"T auto มค.69","supplier":"T Auto","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"เคฟล่า พย.68","supplier":"เคฟล่า","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"ชัยรุ่งเรือง มค.69","supplier":"ชัยรุ่งเรือง","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"T auto พย.68","supplier":"T Auto","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"ชัยรุ่งเรือง สค.68","supplier":"ชัยรุ่งเรือง","status":"สั่งเสร็จแล้ว","month":8,"monthTh":"ส.ค.","yrShort":68,"sortKey":"2568-08"},
+{"title":"TSH มค.69","supplier":"TSH","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"ชัยรุ่งเรือง มีค.69","supplier":"ชัยรุ่งเรือง","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
+{"title":"KTN เมย.69","supplier":"KTN","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
+{"title":"CPS ธค.68","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":12,"monthTh":"ธ.ค.","yrShort":68,"sortKey":"2568-12"},
+{"title":"AJ มีค.69","supplier":"AJ","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
+{"title":"KTN กพ.69","supplier":"KTN","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
+{"title":"KTN พย.68","supplier":"KTN","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"คอนเนอร์ มีค.69","supplier":"คอนเนอร์","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
+{"title":"ชัยรุ่งเรือง กพ.69","supplier":"ชัยรุ่งเรือง","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
+{"title":"คอนเนอร์ มีค.69 (2)","supplier":"คอนเนอร์","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
+{"title":"JBS มีค.69","supplier":"JBS","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
+{"title":"ส.มิตรยาง พย.68","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"ส.มิตรยาง มีค.69","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
+{"title":"ส.มิตรยาง กพ.69","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
+{"title":"ส.มิตรยาง มค.69","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"ส.มิตรยาง สค.68","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":8,"monthTh":"ส.ค.","yrShort":68,"sortKey":"2568-08"},
+{"title":"ส.มิตรยาง ตค.68","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":10,"monthTh":"ต.ค.","yrShort":68,"sortKey":"2568-10"},
+{"title":"ส.มิตรยาง กย.68","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":9,"monthTh":"ก.ย.","yrShort":68,"sortKey":"2568-09"},
+{"title":"AJ เมย.69","supplier":"AJ","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
+{"title":"QC กพ.69","supplier":"QC","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
+{"title":"TSH พย.69","supplier":"TSH","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":69,"sortKey":"2569-11"},
+{"title":"คอมแพ็ค พย.68","supplier":"คอมแพ็ค","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"คอมแพ็ค กย.68","supplier":"คอมแพ็ค","status":"สั่งเสร็จแล้ว","month":9,"monthTh":"ก.ย.","yrShort":68,"sortKey":"2568-09"},
+{"title":"คอมแพ็ค เมย.69","supplier":"คอมแพ็ค","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
+{"title":"AJ กพ.69","supplier":"AJ","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
+{"title":"คอมแพ็ค กพ.69","supplier":"คอมแพ็ค","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
+{"title":"ศุภเกียรติ พย.68","supplier":"ศุภเกียรติ","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"JBS มค.69","supplier":"JBS","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"JBS กพ.69","supplier":"JBS","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
+{"title":"CPS มีค.69","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
+{"title":"CPS มค.69","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"CPS เมย.69","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
+{"title":"CPS พย.68","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"CPS กพ.69","supplier":"CPS","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
+{"title":"ว่องไววิทย์ มค.69","supplier":"ว่องไววิทย์","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"ว่องไววิทย์ พย.68","supplier":"ว่องไววิทย์","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"คอมแพ็ค ตค.68","supplier":"คอมแพ็ค","status":"สั่งเสร็จแล้ว","month":10,"monthTh":"ต.ค.","yrShort":68,"sortKey":"2568-10"},
+{"title":"สามมิตร พค.69","supplier":"สามมิตร","status":"กำลังดำเนินการ","month":5,"monthTh":"พ.ค.","yrShort":69,"sortKey":"2569-05"},
+{"title":"สามมิตร พย.68","supplier":"สามมิตร","status":"สั่งเสร็จแล้ว","month":11,"monthTh":"พ.ย.","yrShort":68,"sortKey":"2568-11"},
+{"title":"สามมิตร มีค.69","supplier":"สามมิตร","status":"สั่งเสร็จแล้ว","month":3,"monthTh":"มี.ค.","yrShort":69,"sortKey":"2569-03"},
+{"title":"สามมิตร สค.68","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":8,"monthTh":"ส.ค.","yrShort":68,"sortKey":"2568-08"},
+{"title":"สามมิตร กค.68","supplier":"สามมิตร","status":"สั่งเสร็จแล้ว","month":7,"monthTh":"ก.ค.","yrShort":68,"sortKey":"2568-07"},
+{"title":"สามมิตร มค.69","supplier":"สามมิตร","status":"สั่งเสร็จแล้ว","month":1,"monthTh":"ม.ค.","yrShort":69,"sortKey":"2569-01"},
+{"title":"ย่งกี่ เมย.69","supplier":"ย่งกี่","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
+{"title":"ศุภเกียรติ กพ.69","supplier":"ศุภเกียรติ","status":"สั่งเสร็จแล้ว","month":2,"monthTh":"ก.พ.","yrShort":69,"sortKey":"2569-02"},
+{"title":"ศุภเกียรติ พค.69","supplier":"ศุภเกียรติ","status":"กำลังดำเนินการ","month":5,"monthTh":"พ.ค.","yrShort":69,"sortKey":"2569-05"},
+{"title":"ส.มิตรยาง พค.69 (2)","supplier":"ส.มิตรยาง","status":"กำลังดำเนินการ","month":5,"monthTh":"พ.ค.","yrShort":69,"sortKey":"2569-05"},
+{"title":"ส.มิตรยาง ธค.68","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":12,"monthTh":"ธ.ค.","yrShort":68,"sortKey":"2568-12"},
+{"title":"ส.มิตรยาง เมย.69","supplier":"ส.มิตรยาง","status":"สั่งเสร็จแล้ว","month":4,"monthTh":"เม.ย.","yrShort":69,"sortKey":"2569-04"},
+{"title":"คอมแพ็ค พย.69","supplier":"คอมแพ็ค","status":"กำลังดำเนินการ","month":11,"monthTh":"พ.ย.","yrShort":69,"sortKey":"2569-11"},
+{"title":"TSH พค.69","supplier":"TSH","status":"กำลังดำเนินการ","month":5,"monthTh":"พ.ค.","yrShort":69,"sortKey":"2569-05"}
+];
+
+/* ─── STATE ─── */
+let fSup='', fYr='', fStatus='';
+let chartD, chartS, chartM, gridInst;
+
+const PALETTE=['#6be6a8','#60a5fa','#d4a843','#f59e6b','#e879f9','#34d399','#fb923c','#a78bfa','#f472b6','#38bdf8','#4ade80','#fbbf24','#e11d48','#7dd3fc','#86efac','#fde68a','#c4b5fd','#fdba74'];
+
+Chart.defaults.color = '#9ca3b8';
+Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+
+function getFiltered(){
+  return DATA.filter(o=>{
+    if(fSup && o.supplier!==fSup) return false;
+    if(fYr && String(o.yrShort)!==fYr) return false;
+    if(fStatus && o.status!==fStatus) return false;
+    return true;
+  });
+}
+function badgeHtml(s){
+  const c = s==='สั่งเสร็จแล้ว'?'badge-done': s==='กำลังดำเนินการ'?'badge-wip':'badge-new';
+  const icon = s==='สั่งเสร็จแล้ว'?'✅': s==='กำลังดำเนินการ'?'🔄':'🆕';
+  return `<span class="badge ${c}">${icon} ${s}</span>`;
+}
+
+function renderKPI(d){
+  const done=d.filter(o=>o.status==='สั่งเสร็จแล้ว').length;
+  const wip=d.filter(o=>o.status==='กำลังดำเนินการ').length;
+  const sups=new Set(d.map(o=>o.supplier)).size;
+  document.getElementById('kpi-total').textContent=d.length;
+  document.getElementById('kpi-done').textContent=done;
+  document.getElementById('kpi-pct').textContent=d.length?Math.round(done/d.length*100)+'% ของทั้งหมด':'—';
+  document.getElementById('kpi-wip').textContent=wip;
+  document.getElementById('kpi-sup').textContent=sups;
+}
+
+function renderCharts(d){
+  const done=d.filter(o=>o.status==='สั่งเสร็จแล้ว').length;
+  const wip=d.filter(o=>o.status==='กำลังดำเนินการ').length;
+  const supList=[...new Set(DATA.map(o=>o.supplier))].sort();
+
+  if(chartD) chartD.destroy();
+  chartD=new Chart(document.getElementById('cDonut'),{
+    type:'doughnut',
+    data:{labels:['สั่งเสร็จแล้ว','กำลังดำเนินการ'],
+          datasets:[{data:[done,wip],backgroundColor:['#6be6a8','#f59e6b'],borderWidth:3,borderColor:'#0a0e1f',hoverBorderColor:'#131a33'}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'70%',
+      plugins:{legend:{position:'bottom',labels:{font:{family:'Bai Jamjuree',size:11},padding:14,color:'#9ca3b8',boxWidth:10,borderRadius:4}},
+        tooltip:{backgroundColor:'#131a33',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,titleFont:{family:'Bai Jamjuree'},bodyFont:{family:'Bai Jamjuree'},padding:10}}}
+  });
+
+  const supMap={};
+  d.forEach(o=>{supMap[o.supplier]=(supMap[o.supplier]||0)+1;});
+  const sorted=Object.entries(supMap).sort((a,b)=>b[1]-a[1]);
+
+  if(chartS) chartS.destroy();
+  chartS=new Chart(document.getElementById('cSupplier'),{
+    type:'bar',
+    data:{labels:sorted.map(x=>x[0]),
+          datasets:[{label:'รายการ',data:sorted.map(x=>x[1]),
+            backgroundColor:sorted.map(x=>PALETTE[supList.indexOf(x[0])%PALETTE.length]+'cc'),
+            borderColor:sorted.map(x=>PALETTE[supList.indexOf(x[0])%PALETTE.length]),
+            borderWidth:1, borderRadius:6, borderSkipped:false}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{backgroundColor:'#131a33',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,titleFont:{family:'Bai Jamjuree'},bodyFont:{family:'Bai Jamjuree'},padding:10}},
+      scales:{
+        y:{beginAtZero:true,ticks:{stepSize:1,font:{family:'Bai Jamjuree',size:10},color:'#5a6380'},grid:{color:'rgba(255,255,255,0.05)'}},
+        x:{ticks:{font:{family:'Bai Jamjuree',size:9},color:'#9ca3b8'},grid:{display:false}}}}
+  });
+
+  const monthSet=new Set(d.map(o=>o.sortKey));
+  const months=[...monthSet].sort();
+  const mLabels=months.map(k=>{const o=d.find(x=>x.sortKey===k); return o?o.monthTh+o.yrShort:k;});
+  const allSups=[...new Set(d.map(o=>o.supplier))].sort();
+
+  if(chartM) chartM.destroy();
+  chartM=new Chart(document.getElementById('cMonthly'),{
+    type:'bar',
+    data:{labels:mLabels,
+          datasets:allSups.map((sup,i)=>({
+            label:sup,
+            data:months.map(mo=>d.filter(o=>o.sortKey===mo&&o.supplier===sup).length),
+            backgroundColor:PALETTE[supList.indexOf(sup)%PALETTE.length]+'bb',
+            borderColor:PALETTE[supList.indexOf(sup)%PALETTE.length],
+            borderWidth:1, borderRadius:3
+          }))},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{
+        legend:{position:'bottom',labels:{font:{family:'Bai Jamjuree',size:9},padding:8,boxWidth:10,borderRadius:3,color:'#9ca3b8'}},
+        tooltip:{backgroundColor:'#131a33',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,titleFont:{family:'Bai Jamjuree'},bodyFont:{family:'Bai Jamjuree'},padding:10}},
+      scales:{
+        x:{stacked:true,ticks:{font:{family:'Bai Jamjuree',size:9},color:'#9ca3b8'},grid:{display:false}},
+        y:{stacked:true,beginAtZero:true,ticks:{stepSize:1,font:{family:'Bai Jamjuree',size:10},color:'#5a6380'},grid:{color:'rgba(255,255,255,0.05)'}}}}
+  });
+}
+
+function renderTable(d){
+  const rows=d.slice().sort((a,b)=>a.sortKey>b.sortKey?-1:1)
+    .map(o=>[o.title, o.supplier, o.monthTh+' 25'+o.yrShort, o.status]);
+  if(gridInst){
+    gridInst.updateConfig({data:rows}).forceRender();
+  } else {
+    gridInst=new gridjs.Grid({
+      columns:[
+        {name:'ชื่อรายการ',width:'38%'},
+        {name:'Supplier',width:'22%'},
+        {name:'เดือน',width:'15%'},
+        {name:'สถานะ',width:'25%',formatter:cell=>gridjs.html(badgeHtml(cell))}
+      ],
+      data:rows, search:true, sort:true,
+      pagination:{limit:15},
+      language:{
+        search:{placeholder:'🔍 ค้นหา...'},
+        pagination:{previous:'‹',next:'›',showing:'แสดง',of:'จาก',to:'ถึง',results:'รายการ'}
+      }
+    }).render(document.getElementById('gridTable'));
+  }
+}
+
+function refresh(){
+  const d=getFiltered();
+  renderKPI(d);
+  renderCharts(d);
+  renderTable(d);
+}
+
+function setStatus(s){
+  fStatus=s;
+  document.querySelectorAll('.filter-bar button:not(.reset)').forEach(b=>b.classList.remove('active'));
+  const btns=document.querySelectorAll('.filter-bar button:not(.reset)');
+  if(s==='') btns[0].classList.add('active');
+  else if(s==='สั่งเสร็จแล้ว') btns[1].classList.add('active');
+  else if(s==='กำลังดำเนินการ') btns[2].classList.add('active');
+  refresh();
+}
+
+function resetFilters(){
+  fSup=''; fYr=''; fStatus='';
+  document.getElementById('fSup').value='';
+  document.getElementById('fYr').value='';
+  document.querySelectorAll('.filter-bar button:not(.reset)').forEach(b=>b.classList.remove('active'));
+  document.getElementById('btnAll').classList.add('active');
+  refresh();
+}
+
+(function init(){
+  const now=new Date();
+  const chip=document.getElementById('hdr-date');
+  chip.innerHTML='วันนี้ <span>'+now.toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'})+'</span>';
+  const sups=[...new Set(DATA.map(o=>o.supplier))].sort();
+  const sel=document.getElementById('fSup');
+  sups.forEach(s=>{const op=document.createElement('option');op.value=s;op.textContent=s;sel.appendChild(op);});
+  document.getElementById('fSup').addEventListener('change',function(){fSup=this.value;refresh();});
+  document.getElementById('fYr').addEventListener('change',function(){fYr=this.value;refresh();});
+  refresh();
+})();
+</script>
+</body>
+</html>
